@@ -1,0 +1,148 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="ZipFolder" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:mca="clr-namespace:Microsoft.CSharp.Activities;assembly=System.Activities" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=mscorlib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_zipFilePathList" Type="InArgument(scg:List(x:String))" />
+    <x:Property Name="in_config" Type="InArgument(scg:Dictionary(x:String, x:Object))" />
+    <x:Property Name="in_rowDict" Type="InArgument(scg:Dictionary(x:String, x:String))" />
+    <x:Property Name="out_reportExcelPath" Type="OutArgument(x:String)" />
+    <x:Property Name="out_destProjectDir" Type="OutArgument(x:String)" />
+  </x:Members>
+  <sap2010:ExpressionActivityEditor.ExpressionActivityEditor>C#</sap2010:ExpressionActivityEditor.ExpressionActivityEditor>
+  <sap:VirtualizedContainerService.HintSize>1794,827</sap:VirtualizedContainerService.HintSize>
+  <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <scg:List x:TypeArguments="x:String" Capacity="56">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Text</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>CompressDirectoryClass</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Runtime.InteropServices</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+      <x:String>System.Activities.DynamicUpdate</x:String>
+      <x:String>UiPath.Activities.System.Encode</x:String>
+      <x:String>UiPath.Activities.System.Compression.Workflow</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+    </scg:List>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <scg:List x:TypeArguments="AssemblyReference" Capacity="66">
+      <AssemblyReference>Microsoft.CSharp</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization</AssemblyReference>
+      <AssemblyReference>System.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.ServiceModel.Activities</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>PresentationCore</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>CompressDirectoryClass</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>Microsoft.Bcl.AsyncInterfaces</AssemblyReference>
+      <AssemblyReference>System.ValueTuple</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Composition</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>UiPath.Mail</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>UiPath.FTP.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Mail.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
+    </scg:List>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="CompressDirectory" sap:VirtualizedContainerService.HintSize="376,347" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="334,51" sap2010:WorkflowViewState.IdRef="CommentOut_1">
+      <ui:CommentOut.Body>
+        <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="376,256" sap2010:WorkflowViewState.IdRef="Sequence_2">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <ui:InvokeCode ContinueOnError="{x:Null}" Code="//根据配置的目录，找到对应项目号的文件路径&#xA;string[] dirArr = Directory.GetDirectories(in_config[&quot;ProjectFolder&quot;].ToString());&#xA;string destDir = String.Empty;&#xA;foreach (string dirName in dirArr)&#xA;{&#xA;    Console.WriteLine(&quot;dirName: &quot;+dirName);&#xA;&#x9;Console.WriteLine(in_rowDict[&quot;Job No.&quot;]);&#xA;    if (dirName.Contains(in_rowDict[&quot;Job No.&quot;]))&#xA;    {&#xA;&#x9;&#x9;destDir = dirName;&#xA;        //destDir = Path.Combine(in_config[&quot;ProjectFolder&quot;].ToString(), dirName);&#xA;        break;&#xA;    }&#xA;}&#xA;Console.WriteLine(&quot;destDir: &quot;+destDir);&#xA;dirArr = Directory.GetDirectories(destDir);&#xA;string sundryDir = String.Empty;&#xA;string reportDir = String.Empty;&#xA;foreach (string dirName in dirArr)&#xA;{&#xA;    Console.WriteLine(dirName);&#xA;    if (dirName.ToLower().Contains(&quot;sundry&quot;))&#xA;    {&#xA;        sundryDir = dirName;&#xA;        //break;&#xA;    }&#xA;&#x9;if (dirName.ToLower().Contains(&quot;report&quot;))&#xA;    {&#xA;        reportDir = dirName;&#xA;        //break;&#xA;    }&#xA;}&#xA;dirArr = Directory.GetDirectories(sundryDir);&#xA;string certificateDir = string.Empty;&#xA;foreach (string dirName in dirArr)&#xA;{&#xA;    Console.WriteLine(dirName);&#xA;    if (dirName.ToLower().Contains(&quot;certificate&quot;))&#xA;    {&#xA;        certificateDir = dirName;&#xA;        break;&#xA;    }&#xA;}&#xA;//对证书文件夹压缩&#xA;if(Directory.Exists(certificateDir)){&#xA;&#x9;string[] zipDirs = Directory.GetDirectories(certificateDir);&#xA;&#x9;foreach (string zipDir in zipDirs){&#xA;&#x9;&#x9;string zipDirPath = Path.Combine(certificateDir, zipDir);&#xA;&#x9;&#x9;//string dirPath = @&quot;C:\Users\testuser\Desktop\zip\CR2032&quot;;&#xA;&#x9;&#x9;string GzipFileName = &quot;&quot;;&#xA;&#x9;&#x9;//string GzipPath = @&quot;C:\Users\testuser\Desktop\zip\chemical.zip&quot;;&#xA;&#x9;&#x9;string GzipPath = string.Empty;&#xA;&#x9;&#x9;//CompressDirectoryClass.CompressDirectoryTool cdt = new CompressDirectoryClass.CompressDirectoryTool();&#xA;&#x9;&#x9;string result = CompressDirectoryClass.CompressDirectoryTool.CompressDirectory(zipDirPath, string.Empty, 5, false, out GzipPath);&#xA;&#x9;&#x9;Console.WriteLine(&quot;result: &quot; + result);&#xA;&#x9;&#x9;Console.WriteLine(&quot;GzipPath: &quot; + GzipPath);&#xA;&#x9;&#x9;in_zipFilePathList.Add(GzipPath);&#xA;&#x9;}&#xA;}&#xA;&#xA;//找到reportExcel&#xA;Console.WriteLine(&quot;reportDir: &quot;+reportDir);&#xA;string[] excelFiles = Directory.GetFiles(reportDir + @&quot;\&quot;, &quot;*.xls*&quot;);&#xA;foreach(string excelFile in excelFiles){&#xA;&#x9;Console.WriteLine(&quot;excelFile: &quot;+excelFile);&#xA;&#x9;string excelFileName = Path.GetFileName(excelFile);&#xA;&#x9;Console.WriteLine(&quot;excelFileName: &quot;+excelFileName);&#xA;&#x9;Console.WriteLine(&quot;Job No.: &quot;+in_rowDict[&quot;Job No.&quot;]);&#xA;&#x9;string preJobNo=in_rowDict[&quot;Job No.&quot;].Substring(0,in_rowDict[&quot;Job No.&quot;].Length-2);&#xA;&#x9;if(excelFileName.StartsWith(preJobNo)){&#xA;&#x9;&#x9;out_reportExcelPath = excelFile;&#xA;&#x9;&#x9;Console.WriteLine(&quot;out_reportExcelPath: &quot;+out_reportExcelPath);&#xA;&#x9;}&#xA;}" DisplayName="Invoke code" sap:VirtualizedContainerService.HintSize="334,164" sap2010:WorkflowViewState.IdRef="InvokeCode_1" Language="CSharp">
+            <ui:InvokeCode.Arguments>
+              <InArgument x:TypeArguments="scg:List(x:String)" x:Key="in_zipFilePathList">
+                <mca:CSharpValue x:TypeArguments="scg:List(x:String)" sap2010:WorkflowViewState.IdRef="CSharpValue`1_1">in_zipFilePathList</mca:CSharpValue>
+              </InArgument>
+              <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_config">
+                <mca:CSharpValue x:TypeArguments="scg:Dictionary(x:String, x:Object)" sap2010:WorkflowViewState.IdRef="CSharpValue`1_2">in_config</mca:CSharpValue>
+              </InArgument>
+              <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="in_rowDict">
+                <mca:CSharpValue x:TypeArguments="scg:Dictionary(x:String, x:String)" sap2010:WorkflowViewState.IdRef="CSharpValue`1_3">in_rowDict</mca:CSharpValue>
+              </InArgument>
+              <OutArgument x:TypeArguments="x:String" x:Key="out_reportExcelPath">
+                <mca:CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_1">out_reportExcelPath</mca:CSharpReference>
+              </OutArgument>
+            </ui:InvokeCode.Arguments>
+          </ui:InvokeCode>
+        </Sequence>
+      </ui:CommentOut.Body>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:CommentOut>
+    <ui:InvokeCode ContinueOnError="{x:Null}" Code="//根据配置的目录，找到对应项目号的文件路径&#xA;string[] dirArr = Directory.GetDirectories(in_config[&quot;ProjectFolder&quot;].ToString());&#xA;string destDir = String.Empty;&#xA;foreach (string dirName in dirArr)&#xA;{&#xA;    Console.WriteLine(&quot;dirName: &quot;+dirName);&#xA;&#x9;Console.WriteLine(in_rowDict[&quot;Job No.&quot;]);&#xA;    if (dirName.Contains(in_rowDict[&quot;Job No.&quot;]))&#xA;    {&#xA;&#x9;&#x9;destDir = dirName;&#xA;        //destDir = Path.Combine(in_config[&quot;ProjectFolder&quot;].ToString(), dirName);&#xA;        break;&#xA;    }&#xA;}&#xA;Console.WriteLine(&quot;destDir: &quot;+destDir);&#xA;out_destProjectDir = destDir;&#xA;dirArr = Directory.GetDirectories(destDir);&#xA;string reportDir = String.Empty;&#xA;string certificateDir = string.Empty;&#xA;foreach (string dirName in dirArr)&#xA;{&#xA;    Console.WriteLine(dirName);&#xA;    if (dirName.ToLower().Contains(&quot;correspondence&quot;))&#xA;    {&#xA;        certificateDir = dirName;&#xA;        //break;&#xA;    }&#xA;&#x9;if (dirName.ToLower().Contains(&quot;test protocol&quot;))&#xA;    {&#xA;        reportDir = dirName;&#xA;        //break;&#xA;    }&#xA;}&#xA;//对证书文件夹压缩&#xA;if(Directory.Exists(certificateDir)){&#xA;&#x9;string[] zipDirs = Directory.GetDirectories(certificateDir);&#xA;&#x9;foreach (string zipDir in zipDirs){&#xA;&#x9;&#x9;string zipDirPath = Path.Combine(certificateDir, zipDir);&#xA;&#x9;&#x9;//string dirPath = @&quot;C:\Users\testuser\Desktop\zip\CR2032&quot;;&#xA;&#x9;&#x9;string GzipFileName = &quot;&quot;;&#xA;&#x9;&#x9;//string GzipPath = @&quot;C:\Users\testuser\Desktop\zip\chemical.zip&quot;;&#xA;&#x9;&#x9;string GzipPath = string.Empty;&#xA;&#x9;&#x9;//CompressDirectoryClass.CompressDirectoryTool cdt = new CompressDirectoryClass.CompressDirectoryTool();&#xA;&#x9;&#x9;string result = CompressDirectoryClass.CompressDirectoryTool.CompressDirectory(zipDirPath, string.Empty, 5, false, out GzipPath);&#xA;&#x9;&#x9;Console.WriteLine(&quot;result: &quot; + result);&#xA;&#x9;&#x9;Console.WriteLine(&quot;GzipPath: &quot; + GzipPath);&#xA;&#x9;&#x9;in_zipFilePathList.Add(GzipPath);&#xA;&#x9;}&#xA;}&#xA;&#xA;//找到reportExcel&#xA;Console.WriteLine(&quot;reportDir: &quot;+reportDir);&#xA;string[] excelFiles = Directory.GetFiles(reportDir + @&quot;\&quot;, &quot;*.xls*&quot;);&#xA;/*foreach(string excelFile in excelFiles){&#xA;&#x9;Console.WriteLine(&quot;excelFile: &quot;+excelFile);&#xA;&#x9;string excelFileName = Path.GetFileName(excelFile);&#xA;&#x9;Console.WriteLine(&quot;excelFileName: &quot;+excelFileName);&#xA;&#x9;Console.WriteLine(&quot;Job No.: &quot;+in_rowDict[&quot;Job No.&quot;]);&#xA;&#x9;string preJobNo=in_rowDict[&quot;Job No.&quot;].Substring(0,in_rowDict[&quot;Job No.&quot;].Length-2);&#xA;&#x9;if(excelFileName.StartsWith(preJobNo)){&#xA;&#x9;&#x9;out_reportExcelPath = excelFile;&#xA;&#x9;&#x9;Console.WriteLine(&quot;out_reportExcelPath: &quot;+out_reportExcelPath);&#xA;&#x9;}&#xA;}&#xA;*/&#xA;out_reportExcelPath = excelFiles[0];&#xA;if(String.IsNullOrEmpty(out_reportExcelPath)){&#xA;&#x9;throw new Exception(&quot;没有找到Check Excel！&quot;);&#xA;}&#xA;Console.WriteLine(&quot;Check Excel: &quot;+out_reportExcelPath);" DisplayName="Invoke code" sap:VirtualizedContainerService.HintSize="334,164" sap2010:WorkflowViewState.IdRef="InvokeCode_2" Language="CSharp">
+      <ui:InvokeCode.Arguments>
+        <InArgument x:TypeArguments="scg:List(x:String)" x:Key="in_zipFilePathList">
+          <mca:CSharpValue x:TypeArguments="scg:List(x:String)" sap2010:WorkflowViewState.IdRef="CSharpValue`1_4">in_zipFilePathList</mca:CSharpValue>
+        </InArgument>
+        <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_config">
+          <mca:CSharpValue x:TypeArguments="scg:Dictionary(x:String, x:Object)" sap2010:WorkflowViewState.IdRef="CSharpValue`1_5">in_config</mca:CSharpValue>
+        </InArgument>
+        <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="in_rowDict">
+          <mca:CSharpValue x:TypeArguments="scg:Dictionary(x:String, x:String)" sap2010:WorkflowViewState.IdRef="CSharpValue`1_6">in_rowDict</mca:CSharpValue>
+        </InArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="out_reportExcelPath">
+          <mca:CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_2">out_reportExcelPath</mca:CSharpReference>
+        </OutArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="out_destProjectDir">
+          <mca:CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_3">out_destProjectDir</mca:CSharpReference>
+        </OutArgument>
+      </ui:InvokeCode.Arguments>
+    </ui:InvokeCode>
+  </Sequence>
+</Activity>
